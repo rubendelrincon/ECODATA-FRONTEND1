@@ -1,11 +1,232 @@
 ---
-import Welcome from '../components/Welcome.astro';
 import Layout from '../layouts/Layout.astro';
-
-// Welcome to Astro! Wondering what to do next? Check out the Astro documentation at https://docs.astro.build
-// Don't want to use any of this? Delete everything in this file, the `assets`, `components`, and `layouts` directories, and start fresh.
 ---
 
-<Layout>
-	<Welcome />
+<Layout title="Inicio">
+	<!-- Hero Section -->
+	<section class="hero-section">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-6">
+					<div class="fade-in">
+						<h1 class="display-4 fw-bold mb-4">
+							<i class="bi bi-leaf-fill me-3"></i>
+							EcoData Solutions
+						</h1>
+						<p class="lead mb-4">
+							Transformando el futuro empresarial a través de la digitalización sostenible
+						</p>
+						<p class="mb-4">
+							Nuestra plataforma centraliza y gestiona indicadores clave de digitalización y sostenibilidad, 
+							proporcionando insights valiosos para la toma de decisiones estratégicas.
+						</p>
+						<div class="d-flex gap-3">
+							<a href="/indicadores" class="btn btn-light btn-lg">
+								<i class="bi bi-graph-up me-2"></i>Ver Indicadores
+							</a>
+							<a href="/indicadores/nuevo" class="btn btn-outline-light btn-lg">
+								<i class="bi bi-plus-circle me-2"></i>Crear Indicador
+							</a>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6 text-center">
+					<div class="slide-up">
+						<i class="bi bi-bar-chart-fill" style="font-size: 12rem; opacity: 0.8;"></i>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Características principales -->
+	<section class="py-5">
+		<div class="container">
+			<div class="row">
+				<div class="col-12 text-center mb-5">
+					<h2 class="display-6 fw-bold mb-3">Nuestro Enfoque</h2>
+					<p class="lead text-muted">
+						Digitalizando procesos y midiendo el impacto sostenible para un planeta mejor
+					</p>
+				</div>
+			</div>
+			<div class="row g-4">
+				<div class="col-md-4">
+					<div class="card card-eco h-100 text-center p-4">
+						<div class="card-body">
+							<div class="mb-3">
+								<i class="bi bi-cpu-fill text-info" style="font-size: 3rem;"></i>
+							</div>
+							<h5 class="card-title">Digitalización</h5>
+							<p class="card-text">
+								Automatización de procesos, adopción de tecnologías cloud y transformación digital 
+								para mejorar la eficiencia operacional.
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="card card-eco h-100 text-center p-4">
+						<div class="card-body">
+							<div class="mb-3">
+								<i class="bi bi-leaf-fill text-success" style="font-size: 3rem;"></i>
+							</div>
+							<h5 class="card-title">Sostenibilidad</h5>
+							<p class="card-text">
+								Medición y reducción de emisiones, uso de energías renovables y prácticas 
+								empresariales responsables con el medio ambiente.
+							</p>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4">
+					<div class="card card-eco h-100 text-center p-4">
+						<div class="card-body">
+							<div class="mb-3">
+								<i class="bi bi-graph-up text-warning" style="font-size: 3rem;"></i>
+							</div>
+							<h5 class="card-title">Análisis de Datos</h5>
+							<p class="card-text">
+								Visualización de indicadores clave, generación de reportes y seguimiento 
+								de metas para la toma de decisiones informadas.
+							</p>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Estadísticas -->
+	<section class="py-5 bg-light">
+		<div class="container">
+			<div class="row">
+				<div class="col-12 text-center mb-5">
+					<h2 class="display-6 fw-bold mb-3">Impacto Actual</h2>
+					<p class="lead text-muted">Resultados que transforman el presente y el futuro</p>
+				</div>
+			</div>
+			<div class="row text-center g-4">
+				<div class="col-md-3">
+					<div class="card card-eco p-4">
+						<h3 class="text-info fw-bold mb-0" style="font-size: 2.5rem;">75%</h3>
+						<p class="text-muted mb-0">Procesos Digitalizados</p>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card card-eco p-4">
+						<h3 class="text-success fw-bold mb-0" style="font-size: 2.5rem;">35%</h3>
+						<p class="text-muted mb-0">Reducción CO₂</p>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card card-eco p-4">
+						<h3 class="text-warning fw-bold mb-0" style="font-size: 2.5rem;">60%</h3>
+						<p class="text-muted mb-0">Energía Renovable</p>
+					</div>
+				</div>
+				<div class="col-md-3">
+					<div class="card card-eco p-4">
+						<h3 class="text-primary fw-bold mb-0" style="font-size: 2.5rem;">80%</h3>
+						<p class="text-muted mb-0">Servicios en Cloud</p>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Proyecto y contexto -->
+	<section class="py-5">
+		<div class="container">
+			<div class="row align-items-center">
+				<div class="col-lg-6">
+					<h2 class="display-6 fw-bold mb-4">Sobre el Proyecto</h2>
+					<p class="mb-3">
+						<strong>EcoData Solutions S.L.</strong> es una empresa pionera en el desarrollo de 
+						soluciones tecnológicas que combinan la digitalización empresarial con prácticas 
+						sostenibles y responsables con el medio ambiente.
+					</p>
+					<p class="mb-3">
+						Nuestro proyecto <em>"DWES + Digitalización + Sostenibilidad"</em> representa 
+						un enfoque integral que permite a las organizaciones medir, gestionar y mejorar 
+						sus indicadores de transformación digital mientras mantienen un compromiso firme 
+						con la sostenibilidad ambiental.
+					</p>
+					<div class="row g-3 mt-4">
+						<div class="col-6">
+							<div class="d-flex align-items-center">
+								<i class="bi bi-check-circle-fill text-success me-2"></i>
+								<small>API REST centralizada</small>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="d-flex align-items-center">
+								<i class="bi bi-check-circle-fill text-success me-2"></i>
+								<small>Interfaz responsive</small>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="d-flex align-items-center">
+								<i class="bi bi-check-circle-fill text-success me-2"></i>
+								<small>Gestión de indicadores</small>
+							</div>
+						</div>
+						<div class="col-6">
+							<div class="d-flex align-items-center">
+								<i class="bi bi-check-circle-fill text-success me-2"></i>
+								<small>Análisis en tiempo real</small>
+							</div>
+						</div>
+					</div>
+				</div>
+				<div class="col-lg-6">
+					<div class="row g-3">
+						<div class="col-12">
+							<div class="card card-eco p-4 text-center">
+								<h5 class="text-primary mb-3">
+									<i class="bi bi-lightbulb-fill me-2"></i>Nuestra Misión
+								</h5>
+								<p class="mb-0">
+									Facilitar la transformación digital sostenible mediante herramientas 
+									innovadoras que permitan a las empresas alcanzar sus objetivos 
+									tecnológicos y ambientales.
+								</p>
+							</div>
+						</div>
+						<div class="col-12">
+							<div class="card card-eco p-4 text-center">
+								<h5 class="text-success mb-3">
+									<i class="bi bi-target-fill me-2"></i>Nuestro Objetivo
+								</h5>
+								<p class="mb-0">
+									Ser líderes en la intersección entre tecnología y sostenibilidad, 
+									proporcionando soluciones que generen valor empresarial y 
+									contribuyan al cuidado del planeta.
+								</p>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</div>
+	</section>
+
+	<!-- Call to Action -->
+	<section class="py-5 bg-success text-white">
+		<div class="container text-center">
+			<h2 class="display-6 fw-bold mb-3">¿Listo para comenzar?</h2>
+			<p class="lead mb-4">
+				Explora nuestros indicadores y descubre cómo la digitalización y sostenibilidad 
+				pueden transformar tu organización.
+			</p>
+			<div class="d-flex justify-content-center gap-3">
+				<a href="/indicadores" class="btn btn-light btn-lg">
+					<i class="bi bi-bar-chart me-2"></i>Explorar Indicadores
+				</a>
+				<a href="/galeria" class="btn btn-outline-light btn-lg">
+					<i class="bi bi-images me-2"></i>Ver Galería
+				</a>
+			</div>
+		</div>
+	</section>
 </Layout>

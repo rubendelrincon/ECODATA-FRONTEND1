@@ -1,0 +1,111 @@
+using Microsoft.EntityFrameworkCore;
+using Actividad_Evaluable_RA7.Data;
+
+namespace Actividad_Evaluable_RA7
+{
+    public class Program
+    {
+        public static void Main(string[] args)
+        {
+            var builder = WebApplication.CreateBuilder(args);
+
+            // Add services to the container.
+            builder.Services.AddDbContext<DigitalizacionSostenibilidadContext>(options =>
+            {
+                var connectionString = builder.Configuration.GetConnectionString("DefaultConnection");
+                options.UseSqlServer(connectionString);
+                // Agregar logging para Entity Framework en desarrollo
+                if (builder.Environment.IsDevelopment())
+                {
+                    options.EnableSensitiveDataLogging();
+                    options.LogTo(Console.WriteLine, LogLevel.Information);
+                }
+            });
+
+            builder.Services.AddControllers()
+                .ConfigureApiBehaviorOptions(options =>
+                {
+                    options.SuppressModelStateInvalidFilter = false;
+                });
+
+            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
+            builder.Services.AddEndpointsApiExplorer();
+            builder.Services.AddSwaggerGen(c =>
+            {
+                c.SwaggerDoc("v1", new() { 
+                    Title = "API Digitalización y Sostenibilidad", 
+                    Version = "v1",
+                    Description = "API REST para gestionar indicadores de digitalización y sostenibilidad"
+                });
+            });
+
+            // Add CORS support for frontend
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowFrontend", policy =>
+                {
+                    policy.WithOrigins(
+                        "http://localhost:4321", 
+                        "http://localhost:4322", 
+                        "http://localhost:4323",
+                        "http://localhost:3000"
+                    )
+                    .AllowAnyMethod()
+                    .AllowAnyHeader()
+                    .AllowCredentials();
+                });
+            });
+
+            var app = builder.Build();
+
+            // Configure the HTTP request pipeline.
+            if (app.Environment.IsDevelopment())
+            {
+                app.UseDeveloperExceptionPage();
+                app.UseSwagger();
+                app.UseSwaggerUI(c =>
+                {
+                    c.SwaggerEndpoint("/swagger/v1/swagger.json", "API Digitalización y Sostenibilidad v1");
+                    c.RoutePrefix = "swagger"; // Swagger en /swagger
+                });
+            }
+
+            // Enable serving static files from wwwroot
+            app.UseStaticFiles();
+
+            // Enable CORS (importante que vaya antes de UseAuthorization)
+            app.UseCors("AllowFrontend");
+
+            app.UseHttpsRedirection();
+
+            app.UseAuthorization();
+
+            // Map default route to serve index.html
+            app.MapGet("/", () => Results.Redirect("/swagger"));
+
+            app.MapControllers();
+
+            // Verificar conexión a la base de datos al inicio
+            try
+            {
+                using (var scope = app.Services.CreateScope())
+                {
+                    var context = scope.ServiceProvider.GetRequiredService<DigitalizacionSostenibilidadContext>();
+                    context.Database.CanConnect();
+                    Console.WriteLine("✅ Conexión a la base de datos exitosa");
+                }
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"❌ Error de conexión a la base de datos: {ex.Message}");
+                Console.WriteLine("Verifica que SQL Server esté ejecutándose y que la base de datos 'digitalizacion_sostenibilidad' exista.");
+            }
+
+            Console.WriteLine("🚀 Aplicación iniciada:");
+            Console.WriteLine("📋 API: /swagger");
+            Console.WriteLine("🌐 Endpoints: /api/indicadores");
+
+            app.Run();
+        }
+    }
+}

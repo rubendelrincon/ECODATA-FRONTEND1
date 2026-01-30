@@ -1,0 +1,40 @@
+---
+import Layout from '../../layouts/Layout.astro';
+---
+
+<Layout title="Indicadores">
+	<div class="container py-4">
+		<!-- Header -->
+		<div class="row mb-4">
+			<div class="col-12">
+				<div class="d-flex justify-content-between align-items-center">
+					<div>
+						<h1 class="display-6 fw-bold mb-2">
+							<i class="bi bi-bar-chart-fill me-3 text-primary"></i>
+							Gestión de Indicadores
+						</h1>
+						<p class="lead text-muted">
+							Consulta, filtra y gestiona los indicadores de digitalización y sostenibilidad
+						</p>
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<!-- Componente React para la gestión de indicadores -->
+		<div id="indicadores-app"></div>
+	</div>
+</Layout>
+
+<script>
+	import { StrictMode, createElement } from 'react';
+	import { createRoot } from 'react-dom/client';
+	import GestorIndicadores from '../../components/indicadores/GestorIndicadores';
+
+	// Montar el componente React
+	const container = document.getElementById('indicadores-app');
+	if (container) {
+		const root = createRoot(container);
+		root.render(createElement(StrictMode, null, createElement(GestorIndicadores)));
+	}
+</script>

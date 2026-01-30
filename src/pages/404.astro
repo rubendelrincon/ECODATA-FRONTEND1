@@ -1,0 +1,144 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Página no encontrada">
+	<div class="container py-5">
+		<div class="row justify-content-center">
+			<div class="col-lg-8 text-center">
+				<div class="fade-in">
+					<!-- Icono grande -->
+					<div class="mb-4">
+						<i class="bi bi-exclamation-triangle-fill text-warning" style="font-size: 8rem;"></i>
+					</div>
+					
+					<!-- Mensaje principal -->
+					<h1 class="display-4 fw-bold text-primary mb-3">
+						¡Ups! Página no encontrada
+					</h1>
+					<h2 class="h4 text-muted mb-4">Error 404</h2>
+					
+					<!-- Descripción -->
+					<p class="lead mb-4">
+						La página que buscas no existe o ha sido movida. 
+						Puede que el enlace esté roto o que hayas escrito mal la dirección.
+					</p>
+					
+					<!-- Sugerencias -->
+					<div class="card card-eco mb-4">
+						<div class="card-body">
+							<h5 class="card-title">¿Qué puedes hacer?</h5>
+							<div class="row g-3">
+								<div class="col-md-6">
+									<div class="d-flex align-items-start">
+										<i class="bi bi-house-fill text-success me-2 mt-1"></i>
+										<div>
+											<strong>Ir al inicio</strong><br>
+											<small class="text-muted">Comienza desde la página principal</small>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-start">
+										<i class="bi bi-bar-chart-fill text-info me-2 mt-1"></i>
+										<div>
+											<strong>Ver indicadores</strong><br>
+											<small class="text-muted">Explora nuestros datos</small>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-start">
+										<i class="bi bi-plus-circle-fill text-warning me-2 mt-1"></i>
+										<div>
+											<strong>Crear indicador</strong><br>
+											<small class="text-muted">Agrega nuevos datos</small>
+										</div>
+									</div>
+								</div>
+								<div class="col-md-6">
+									<div class="d-flex align-items-start">
+										<i class="bi bi-images text-primary me-2 mt-1"></i>
+										<div>
+											<strong>Ver galería</strong><br>
+											<small class="text-muted">Imágenes inspiradoras</small>
+										</div>
+									</div>
+								</div>
+							</div>
+						</div>
+					</div>
+					
+					<!-- Botones de acción -->
+					<div class="d-flex flex-column flex-md-row gap-3 justify-content-center">
+						<a href="/" class="btn btn-eco-primary btn-lg">
+							<i class="bi bi-house-fill me-2"></i>
+							Ir al Inicio
+						</a>
+						<a href="/indicadores" class="btn btn-outline-primary btn-lg">
+							<i class="bi bi-bar-chart me-2"></i>
+							Ver Indicadores
+						</a>
+						<button onclick="history.back()" class="btn btn-outline-secondary btn-lg">
+							<i class="bi bi-arrow-left me-2"></i>
+							Página Anterior
+						</button>
+					</div>
+					
+					<!-- Información adicional -->
+					<div class="mt-5">
+						<small class="text-muted">
+							<i class="bi bi-info-circle me-1"></i>
+							Si crees que esto es un error, por favor contacta al administrador del sistema.
+						</small>
+					</div>
+				</div>
+			</div>
+		</div>
+		
+		<!-- Estadísticas para hacer la página más útil -->
+		<div class="row mt-5">
+			<div class="col-12">
+				<h3 class="text-center mb-4">Enlaces más populares</h3>
+				<div class="row g-3">
+					<div class="col-md-3">
+						<a href="/" class="text-decoration-none">
+							<div class="card card-eco h-100 text-center p-3 border-2">
+								<i class="bi bi-house text-primary" style="font-size: 2rem;"></i>
+								<h6 class="mt-2 mb-0">Inicio</h6>
+								<small class="text-muted">Página principal</small>
+							</div>
+						</a>
+					</div>
+					<div class="col-md-3">
+						<a href="/indicadores" class="text-decoration-none">
+							<div class="card card-eco h-100 text-center p-3 border-2">
+								<i class="bi bi-graph-up text-info" style="font-size: 2rem;"></i>
+								<h6 class="mt-2 mb-0">Indicadores</h6>
+								<small class="text-muted">Gestión de datos</small>
+							</div>
+						</a>
+					</div>
+					<div class="col-md-3">
+						<a href="/indicadores/nuevo" class="text-decoration-none">
+							<div class="card card-eco h-100 text-center p-3 border-2">
+								<i class="bi bi-plus-circle text-success" style="font-size: 2rem;"></i>
+								<h6 class="mt-2 mb-0">Crear</h6>
+								<small class="text-muted">Nuevo indicador</small>
+							</div>
+						</a>
+					</div>
+					<div class="col-md-3">
+						<a href="/galeria" class="text-decoration-none">
+							<div class="card card-eco h-100 text-center p-3 border-2">
+								<i class="bi bi-images text-warning" style="font-size: 2rem;"></i>
+								<h6 class="mt-2 mb-0">Galería</h6>
+								<small class="text-muted">Imágenes</small>
+							</div>
+						</a>
+					</div>
+				</div>
+			</div>
+		</div>
+	</div>
+</Layout>
